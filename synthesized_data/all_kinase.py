@@ -37,12 +37,12 @@ metz_mol = set(molListmetz)
 kiba_mol = set(molListkiba)
 pdb.set_trace()
 '''
-dfm = pd.read_csv('../metz_data/restructured.csv', header = 0, index_col=False)
+dfm = pd.read_csv('../metz_data/restructured_unique.csv', header = 0, index_col=False)
 dfd = pd.read_csv('../davis_data/restructured.csv', header = 0, index_col=False)
-dfk = pd.read_csv('../KIBA_data/restructured.csv', header = 0, index_col=False)
-# dfk = dfk.head(200)
-# dfm = dfm.head(200)
-# dfd = dfd.head(200)
+dfk = pd.read_csv('../KIBA_data/restructured_unique.csv', header = 0, index_col=False)
+dfk = dfk.head(30000)
+dfm = dfm.head(12000)
+dfd = dfd.head(12000)
 #dfm = dfm.sort_values(by=['proteinName', 'smiles'])
 #dfd = dfd.sort_values(by=['proteinName', 'smiles'])
 kiba_sequence_df = pd.read_csv('../KIBA_data/prot_desc.csv', header=0, 
@@ -62,7 +62,7 @@ sequence_dicts = {dict_names[0]: kiba_sequence_dict, dict_names[1]: metz_sequenc
 df_dicts = {dict_names[0]: dfk, dict_names[1]: dfm, dict_names[2]: dfd}
 #pdb.set_trace()
 
-invalid_val = -100
+invalid_val = np.nan
 davis_value = []
 metz_value = []
 kiba_value = []
@@ -163,7 +163,7 @@ for ind, dataset_nm in enumerate(dict_names):
 #interaction_bin = (interactions >= 7.6) * 1
 
 shuffled = np.random.permutation(range(len(kiba_value)))
-with open('davis-metz-kiba.csv', 'w', newline='') as csvfile:
+with open('davis_metz_kiba2.csv', 'w', newline='') as csvfile:
   fieldnames = ['davis', 'metz', 'kiba', 'smiles', 'proteinName', 'protein_dataset']
   writer = csv.DictWriter(csvfile, fieldnames = fieldnames)
   writer.writeheader()
@@ -175,9 +175,9 @@ with open('davis-metz-kiba.csv', 'w', newline='') as csvfile:
     davis_val = davis_value[index]    
     metz_val = metz_value[index]      
     kiba_val = kiba_value[index] 
-    davis_val = '' if davis_val == invalid_val else davis_val    
-    metz_val = '' if metz_val == invalid_val else metz_val    
-    kiba_val = '' if kiba_val == invalid_val else kiba_val
+    davis_val = '' if davis_val != davis_val else davis_val    
+    metz_val = '' if metz_val != metz_val else metz_val    
+    kiba_val = '' if kiba_val != kiba_val else kiba_val
     writer.writerow({'davis': davis_val, 'metz': metz_val, 'kiba': kiba_val,
       'smiles': cmpd_smiles[index], 'proteinName': protein_name[index],
       'protein_dataset': protein_origin[index]})

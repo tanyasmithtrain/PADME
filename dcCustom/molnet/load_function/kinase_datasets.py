@@ -22,7 +22,8 @@ from dcCustom.molnet.run_benchmark_models import model_regression, model_classif
 from dcCustom.molnet.check_availability import CheckFeaturizer, CheckSplit
 
 def load_kinases(featurizer = 'Weave', cross_validation=False, test=False, split='random', 
-  reload=True, K = 5, mode = 'regression', predict_cold = False): 
+  reload=True, K = 5, mode = 'regression', predict_cold = False, cold_drug=False, 
+  cold_target=False, prot_seq_dict=None): 
   # The last parameter means only splitting into training and validation sets.
 
   if cross_validation:
@@ -41,6 +42,10 @@ def load_kinases(featurizer = 'Weave', cross_validation=False, test=False, split
     delim = "/"
     if predict_cold:
       delim = "_cold" + delim
+    elif cold_drug:
+      delim = "_cold_drug" + delim
+    elif cold_target:
+      delim = "_cold_target" + delim
     if cross_validation:
       delim = "_CV" + delim
       save_dir = os.path.join(data_dir, featurizer + delim + "all_kinase/" + mode + "/" + split)
@@ -82,7 +87,8 @@ def load_kinases(featurizer = 'Weave', cross_validation=False, test=False, split
     
   splitters = {
       'index': deepchem.splits.IndexSplitter(),
-      'random': dcCustom.splits.RandomSplitter(split_cold=predict_cold),
+      'random': dcCustom.splits.RandomSplitter(split_cold=predict_cold, cold_drug=cold_drug, 
+        cold_target=cold_target, prot_seq_dict=prot_seq_dict),
       'scaffold': deepchem.splits.ScaffoldSplitter(),
       'butina': deepchem.splits.ButinaSplitter(),
       'task': deepchem.splits.TaskSplitter()

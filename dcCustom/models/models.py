@@ -5,7 +5,7 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import unicode_literals
 
-__author__ = "Bharath Ramsundar and Joseph Gomes, modified by Qingyuan Feng"
+__author__ = "Bharath Ramsundar and Joseph Gomes, modified by Tanya Smith"
 __copyright__ = "Copyright 2018, Simon Fraser University"
 __license__ = "MIT"
 

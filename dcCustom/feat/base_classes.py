@@ -9,7 +9,7 @@ from rdkit.Chem import rdGeometry, rdMolTransforms
 from deepchem.utils.save import log
 from dcCustom.feat.proteins import Protein
 
-__author__ = "Steven Kearnes, modified by Qingyuan Feng"
+__author__ = "Steven Kearnes, modified by Tanya Smith"
 __copyright__ = "Copyright 2014, Stanford University"
 __license__ = "BSD 3-clause"
 

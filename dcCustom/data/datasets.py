@@ -22,7 +22,7 @@ import json
 import pdb
 from multiprocessing.dummy import Pool
 
-__author__ = "Bharath Ramsundar, modified by Qingyuan Feng"
+__author__ = "Bharath Ramsundar, modified by Tanya Smith"
 __copyright__ = "Copyright 2016, Stanford University"
 __license__ = "MIT"
 

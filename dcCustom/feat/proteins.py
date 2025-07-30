@@ -7,7 +7,7 @@ from __future__ import unicode_literals
 
 import re
 
-__author__ = "Qingyuan Feng"
+__author__ = "Tanya Smith"
 __copyright__ = "Copyright 2018, Simon Fraser University"
 __license__ = "MIT"
   

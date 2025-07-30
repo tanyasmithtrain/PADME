@@ -17,4 +17,4 @@ Other folders like `oldCode` and `phase1` are not related to PADME, they are for
 Python - Process data and constructing deep learning model
 
 # Author
-tanyasmith (Tanya Smith)
+tanyasmithtrain (Tanya Smith)

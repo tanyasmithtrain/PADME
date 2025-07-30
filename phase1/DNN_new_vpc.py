@@ -17,9 +17,9 @@ INPUT_PATH = "SimBoost/data/davis_cv_nmlzd.csv"
 LOG_DIR = "logs/"
 SUMM_DIR = "summary/"
 
-#uid = pwd.getpwnam("tanyasmith").pw_uid
+#uid = pwd.getpwnam("tanyasmithtrain").pw_uid
 #gid = grp.getgrnam("def-cherkaso").gr_gid
-#gid = grp.getgrnam("tanyasmith").gr_gid
+#gid = grp.getgrnam("tanyasmithtrain").gr_gid
 
 FEATURE_DIM = 98
 FEATURES = ["d.n.obs","d.ave.sim","d.hist.sim1","d.hist.sim2","d.hist.sim3",
